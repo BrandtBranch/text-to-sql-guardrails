@@ -157,7 +157,7 @@ The model commands use your Claude Code login by default, so no API key is neede
 - **The fuzzer is limited to its mutators.** They are text-level changes to queries I seeded, aimed at SQLite. Its ability to find a hole is shown on one known hole of one kind, not in general, so kinds of hole I did not think of are untested, and a clean run is not a proof.
 - **The audit is not differential privacy.** It stops two-query differencing. Combining three or more queries can still isolate a person, and it blocks genuine near-duplicate questions.
 - **SQLite-specific.** The authorizer is a SQLite feature. Other databases offer roles, column permissions and statement timeouts for the same job. Engine behaviour such as the `ATTACH` result was observed on one SQLite version.
-- **Claude Code backend.** It runs the model inside Claude Code's own harness, which can differ from calling the API directly.
+- **Claude Code backend.** It runs the model inside Claude Code's own harness, which can differ from calling the API directly. Every call also carried an organisation-level instruction from my Claude account that I did not write and could not remove. Its visible effect was that a few Haiku answers named my employer; I replaced those mentions with `[firm]` in `results/haiku/` and changed nothing else.
 
 ## Layout
 
